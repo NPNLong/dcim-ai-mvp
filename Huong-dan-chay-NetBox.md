@@ -54,7 +54,7 @@ Chọn **Start over** để hỏi lại từ đầu. Khi mô hình chưa sẵn s
 
 | PowerShell | Tác dụng |
 | --- | --- |
-| `.\netbox.ps1 start` | Chuẩn bị mã nguồn còn thiếu, tạo image và khởi động |
+| `.\netbox.ps1 start` | Chuẩn bị mã nguồn còn thiếu, tạo image nếu chưa có và khởi động |
 | `.\netbox.ps1 status` | Xem trạng thái kể cả tác vụ đã kết thúc |
 | `.\netbox.ps1 logs` | Theo dõi nhật ký, nhấn Ctrl+C để thoát |
 | `.\netbox.ps1 test` | Kiểm tra Django, plugin và hội thoại với mô hình thật trên dữ liệu mẫu |

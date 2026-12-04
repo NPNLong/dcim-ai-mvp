@@ -17,7 +17,10 @@ switch ($Action) {
             git submodule update --init --recursive
             if ($LASTEXITCODE -ne 0) { throw 'Could not fetch the pinned NetBox source.' }
         }
-        Compose up -d --build
+        $image = & docker image ls -q dcim-netbox:4.4.10
+        if ($LASTEXITCODE -ne 0) { throw 'Start Docker Desktop and retry.' }
+        if (!$image) { Compose build web }
+        Compose up -d --no-build
         Compose ps -a
         Write-Host 'Open the published web port at /plugins/dcim-assistant/. The model may still be downloading.'
         Write-Host 'Login: demo. Local password file: .local/demo-password.txt'

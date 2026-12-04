@@ -103,7 +103,7 @@ For an optional browser check on port 18080, install Node.js, Playwright and Chr
 
 ## Daily use
 
-On Windows, `.\netbox.ps1 start` fetches a missing submodule, builds the stack and prints status. Use the same script with `status`, `logs`, `test`, `backup`, `restore` or `stop`. Plain Compose works on both Windows and Linux.
+On Windows, `.\netbox.ps1 start` fetches a missing submodule, builds the application image if absent, starts the stack and prints status. Use the same script with `status`, `logs`, `test`, `backup`, `restore` or `stop`. Plain Compose works on both Windows and Linux.
 
 | Task | Command |
 | --- | --- |

@@ -2,6 +2,14 @@
 
 **Nếu dừng H01 và H02 cùng lúc, dịch vụ nào không còn máy thay thế trong hồ sơ? Tách thành hai đợt có giúp ích không?** Phần mở rộng tích hợp ngay trong NetBox để trả lời hai câu hỏi này. Người vận hành có thể mở từng hồ sơ máy chủ, máy ảo và dịch vụ từ sơ đồ để kiểm tra trước khi quyết định.
 
+![So sánh lịch dừng H01 và H02 ngay trong NetBox](docs/netbox-3.png)
+
+**Thử trong ba bước** sau khi cài đặt theo mục 1
+
+1. Mở [hồ sơ H01](docs/netbox-1.png) trong danh sách thiết bị và bấm **Phạm vi bảo trì**.
+2. Hỏi “Nếu dừng H01 thì dịch vụ nào bị ảnh hưởng?”. [Sơ đồ kết quả](docs/netbox-2.png) cho thấy S01 còn trên H02. Riêng S02 chỉ xuất hiện trên H01 và cần xác minh lại hồ sơ.
+3. Hỏi “Nếu dừng đồng thời H01 và H02 thì dịch vụ nào bị ảnh hưởng?”. Lúc này cả S01 và S02 đều chưa thấy máy thay thế. Nếu khôi phục và kiểm tra máy thứ nhất trước khi dừng máy thứ hai, chỉ còn S02 cần phương án riêng. Hãy kiểm tra tải và khả năng chuyển dịch vụ trước khi áp dụng lịch.
+
 Kho mã nguồn gồm hai ứng dụng và một thí nghiệm riêng.
 
 | Thành phần | Mục đích | Môi trường |

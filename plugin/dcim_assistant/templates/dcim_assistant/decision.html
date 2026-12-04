@@ -1,0 +1,15 @@
+<div class="panel decision">
+ {% if second %}
+  {% if saved %}<span class="badge2">Có phương án giảm ảnh hưởng</span><h2>Tách thành hai đợt bảo trì</h2>
+  <p>Dừng cùng lúc sẽ làm mất máy đang hoạt động cuối cùng trong phạm vi đọc của {% for g in saved %}<strong>{{ g.name }} ({{ g.code }}, {{ g.module }})</strong>{% if not forloop.last %}, {% endif %}{% endfor %}. Tách lịch giữ lại ít nhất một máy cho mỗi nhóm này.</p>
+  <ol><li>Kiểm tra khả năng nhận tải của <a href="{{ second.url }}">{{ second.name }}</a> trước khi dừng <a href="{{ first.url }}">{{ first.name }}</a>.</li><li>Khôi phục và xác minh dịch vụ trên <a href="{{ first.url }}">{{ first.name }}</a> rồi mới dừng <a href="{{ second.url }}">{{ second.name }}</a>.</li></ol>
+  {% else %}<span class="badge2 yellow">Cần xem xét từng dịch vụ</span><h2>Tách lịch chưa giảm số nhóm thiếu máy</h2><p>Hai phương án cho cùng số nhóm không còn máy đang hoạt động trong hồ sơ nhìn thấy.</p>{% endif %}
+  <div class="compare"><h3>Số nhóm chưa thấy máy thay thế</h3><div>Dừng đồng thời <strong>{{ lost }}</strong></div><div>Tách hai đợt, tính mỗi nhóm một lần <strong>{{ lost_split }}</strong></div></div>
+  <p class="fine">Riêng đợt {{ first.name }} có {{ lost_a }} nhóm, đợt {{ second.name }} có {{ lost_b }} nhóm. Phép so sánh giả định máy thứ nhất đã phục hồi hoàn toàn trước đợt hai.</p>
+ {% else %}
+  <span class="badge2">Một máy chủ</span><h2>Rà soát trước khi dừng {{ first.name }}</h2>
+  <p>Có {{ remaining }} trên {{ count }} nhóm còn ít nhất một máy ngoài lịch dừng được ghi nhận đang hoạt động. Kiểm tra khả năng tiếp nhận tải tại từng máy đó.</p>
+  <p>Để so sánh hai lịch, chọn thêm máy ở mục <strong>Dừng cùng lúc</strong> rồi chọn <strong>Mô phỏng</strong>.</p>
+ {% endif %}
+ {% if unresolved %}<div class="note"><h3 class="warn">Vẫn cần phương án riêng</h3>{% for g in unresolved %}<p><strong>{{ g.code }} · {{ g.name }}</strong>{% if g.owners %} — {{ g.owners|join:", " }}{% endif %}. Xác minh máy thay thế hoặc thống nhất thời gian gián đoạn trước khi dừng.</p>{% endfor %}</div>{% endif %}
+</div>

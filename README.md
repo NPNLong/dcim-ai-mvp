@@ -1,8 +1,100 @@
-# Trợ lý tra cứu hạ tầng DCIM bằng tiếng Việt
+# Trợ lý lập kế hoạch bảo trì DCIM cho NetBox
+
+**Nếu dừng H01 và H02 cùng lúc, dịch vụ nào không còn máy thay thế trong hồ sơ? Tách thành hai đợt có giúp ích không?** Phần mở rộng tích hợp ngay trong NetBox để trả lời hai câu hỏi này. Người vận hành có thể mở từng hồ sơ máy chủ, máy ảo và dịch vụ từ sơ đồ để kiểm tra trước khi quyết định.
+
+Kho mã nguồn gồm hai ứng dụng và một thí nghiệm riêng.
+
+| Thành phần | Mục đích | Môi trường |
+|---|---|---|
+| [Plugin NetBox](plugin/) | Hỏi bằng tiếng Việt, xem sơ đồ phụ thuộc, so sánh lịch bảo trì trên các bản ghi được phép đọc | NetBox 4.4.10, PostgreSQL, Redis. Có kịch bản dựng phòng thử nghiệm trên Ubuntu 24.04 hoặc WSL2 |
+| [Ứng dụng Python độc lập](#bản-độc-lập) | Thử bộ phân loại và truy vết đồ thị khi chưa cài NetBox | Python 3.10+, Windows, Linux hoặc macOS |
+| [Thí nghiệm chất lượng dữ liệu](experiments/Kiem-thu-mo-hinh.py) | Đo tác động của quan hệ thiếu và quan hệ lỗi thời | Python 3.10+, không cần máy chủ |
+
+Cả hai ứng dụng đều dùng dữ liệu giả lập trong hướng dẫn này. Plugin đọc bản ghi thật trong **cơ sở dữ liệu NetBox của phòng thử nghiệm** qua Django ORM. Bản độc lập đọc tệp JSON riêng. Không có yêu cầu gọi dịch vụ AI bên ngoài.
+
+## 1. Chạy plugin trên NetBox cục bộ
+
+Tải mã nguồn và vào thư mục dự án. Nếu đã giải nén bản ZIP, mở terminal tại thư mục chứa `runtime/` và `plugin/`.
+
+```sh
+git clone https://github.com/NPNLong/dcim-ai-mvp.git
+cd dcim-ai-mvp
+```
+
+Trên Ubuntu 24.04 hoặc Ubuntu 24.04 trong WSL2, chạy các lệnh sau bằng tài khoản người dùng thông thường. Lần thiết lập đầu cần Internet để tải mã nguồn NetBox và các phụ thuộc. Xem [hướng dẫn môi trường](runtime/) để kiểm tra điều kiện cài đặt và vị trí dữ liệu.
+
+```bash
+bash runtime/demo.sh setup
+bash runtime/demo.sh serve
+```
+
+Mở [Trợ lý bảo trì trong NetBox](http://127.0.0.1:18080/plugins/dcim-assistant/). Đăng nhập bằng tài khoản đọc `demo`. Mật khẩu riêng của phòng thử nghiệm được tạo ở lần cài đầu trong `$DCIM_LAB/demo-password.txt`. Nếu chưa đặt biến này, thư mục mặc định là `$HOME/.local/share/dcim-assistant-lab`. Giữ tệp mật khẩu trên máy cá nhân.
+
+Bạn cũng có thể vào **Plugins → Trợ lý bảo trì** hoặc mở một thiết bị rồi chọn **Phạm vi bảo trì**. Để dừng, nhấn **Ctrl+C** ở terminal chạy web rồi chạy `bash runtime/demo.sh stop` để dừng các dịch vụ dữ liệu cục bộ.
+
+> Kịch bản này dành cho phòng thử nghiệm độc lập. Lệnh tạo dữ liệu mẫu ghi các đối tượng vào cơ sở dữ liệu của phòng thử nghiệm. Giao diện trợ lý chỉ đọc hồ sơ và mô phỏng phương án. Không chạy lệnh tạo dữ liệu trên hệ thống vận hành.
+
+### Thử trong ba phút
+
+1. Mở H01 rồi chọn **Phạm vi bảo trì**. S01 còn một bản triển khai trên H02. S02 chỉ xuất hiện trên H01 và có ngày xác minh quá hạn.
+2. Chọn **So sánh H01 và H02** hoặc nhập “Bảo trì H01 và H02 ảnh hưởng dịch vụ nào?”. Trợ lý nhận diện ý định và mô phỏng cả hai máy cùng dừng. Có ba nhóm liên quan. S01 và S02 không còn máy đang hoạt động trong hồ sơ nhìn thấy. S03 vẫn còn H03.
+3. Đọc đề xuất **Tách thành hai đợt bảo trì**. Nếu xác nhận H02 nhận được tải, có thể dừng H01 trước, khôi phục H01 và kiểm tra lại rồi mới dừng H02. Cách này giữ được một vị trí triển khai của S01. S02 vẫn cần kế hoạch riêng.
+4. Chọn từng nút trên sơ đồ và mở bảng bằng chứng để đối chiếu các bản ghi gốc. Thử tiếp “Ai phụ trách H01?”, “Máy chủ nào chạy S01?” hoặc “H01 có những máy ảo nào?”.
+
+### Cách tính phạm vi ảnh hưởng
+
+Plugin đọc ba loại đối tượng NetBox bằng `restrict(user, "view")` trước khi nối quan hệ. Một đường qua máy ảo cần quyền xem cả thiết bị, máy ảo và dịch vụ. Dịch vụ gắn trực tiếp vào thiết bị cũng được hỗ trợ. Máy ảo chỉ biết cụm mà chưa được gắn máy chủ sẽ không tạo ra quan hệ lưu trú suy đoán.
+
+Mỗi nhóm được nhận diện bằng **mã dịch vụ và mã mô-đun**. Với mỗi phương án dừng, chương trình loại các máy trong lịch, loại các vị trí không có trạng thái Active cần thiết và đếm theo mã máy chủ còn lại. Hai máy ảo trên cùng máy vật lý chỉ tạo một vị trí độc lập ở cấp máy chủ.
+
+Giả sử L(A) là tập nhóm bị tác động và không còn vị trí hợp lệ khi dừng A. Phương án đồng thời xét L(A ∪ B). Phương án tách lịch xét L(A) ∪ L(B), với giả định mỗi máy được khôi phục trước đợt tiếp theo. Hiệu giữa hai tập cho biết nhóm nào có thể hưởng lợi từ việc tách lịch. Số nhóm tính trên hồ sơ được phép xem, không phải xác suất xảy ra gián đoạn.
+
+**Giới hạn quan trọng.** Trạng thái Active là dữ liệu khai báo. Dù còn vị trí khác, cần kiểm tra tình trạng thực tế, khả năng chuyển tải, công suất, phụ thuộc dùng chung và quyền truy cập trước khi chốt lịch. Một cảnh báo thiếu máy cũng có thể xuất phát từ dữ liệu chưa đầy đủ hoặc quyền đọc giới hạn.
+
+### Dữ liệu mở rộng trên Application Service
+
+Lệnh `seed_dcim_assistant` tạo trường JSON `dcim_assistant` cho đối tượng Service ở phòng thử nghiệm. Trường này nối các điểm cung cấp dịch vụ kỹ thuật với cùng một nhóm nghiệp vụ. Ví dụ một giá trị minh họa là
+
+```json
+{
+  "code": "S01",
+  "module": "M01",
+  "title": "Giám sát hạ tầng",
+  "owner": "Nhóm giám sát",
+  "verified": "2026-12-03"
+}
+```
+
+Khi thiếu mã dịch vụ hoặc mô-đun, plugin giữ hồ sơ riêng theo khóa NetBox để tránh ghép nhầm. Ngày xác minh trong dữ liệu mẫu được tính tương đối so với lần khởi tạo. Đổi `max_age_days` trong cấu hình plugin để điều chỉnh ngưỡng mặc định bảy ngày. Các bản ghi đã tạo được giữ nguyên khi chạy lại lệnh. Nếu gặp bản ghi cùng khóa nhưng không mang dấu nhận diện mẫu, lệnh hủy giao dịch.
+
+Nút **Mô phỏng** chọn máy trực tiếp theo khóa NetBox nên không phụ thuộc vào mô hình ngôn ngữ. Câu hỏi tự do dùng cùng 80 câu huấn luyện của bản độc lập. Bộ phân loại chỉ chọn ý định. Phép đếm, đường đi, cảnh báo và gợi ý tách lịch đều do quy tắc xác định từ dữ liệu đã lọc. Ứng dụng chỉ xử lý một dịch vụ hoặc tối đa hai máy chủ cho mỗi câu hỏi. Tên trùng cần chọn lại theo mã hồ sơ.
+
+### Kiểm thử tích hợp và kiểm tra riêng mô hình
+
+Chạy tại thư mục gốc của dự án trong môi trường đã thiết lập. Bộ kiểm thử Django dùng cơ sở dữ liệu kiểm tra riêng do trình chạy kiểm thử tạo. Cần quyền tạo cơ sở dữ liệu trong cụm thử nghiệm.
+
+```bash
+bash runtime/demo.sh manage test dcim_assistant.tests --noinput
+python3 experiments/check_vietnamese.py
+```
+
+Bộ kiểm thử Django kiểm tra dữ liệu qua ORM, quyền theo đối tượng, liên kết hồ sơ, cập nhật trạng thái máy ảo, so sánh hai lịch và việc giữ nguyên dữ liệu nghiệp vụ sau tra cứu. Lệnh thứ hai chạy độc lập với NetBox trên [20 câu tiếng Việt bổ sung](experiments/extra-questions.tsv). Bộ phân loại chọn đúng nhãn đứng đầu ở 19/20 câu. Một câu có điểm khoảng 0,433, dưới ngưỡng 0,53. Kết quả này chỉ đo bước phân loại. Không gộp 20 câu với bộ 50 câu của bản độc lập.
+
+### Khi gặp sự cố trong phòng thử nghiệm
+
+- Nếu trình duyệt không kết nối được, kiểm tra terminal chạy `serve` và địa chỉ cổng 18080. Cổng 8765 bên dưới dành riêng cho ứng dụng độc lập.
+- Nếu không thấy menu, kiểm tra tài khoản đã đăng nhập và quyền xem Device, Virtual Machine, Service. Đường dẫn vào thẳng plugin vẫn áp dụng quyền đối tượng.
+- Nếu không có kết quả, kiểm tra liên kết giữa máy ảo và máy vật lý, đối tượng cha của dịch vụ và phạm vi đọc. Chỉ thuộc cùng cụm chưa xác định được vị trí triển khai.
+- Nếu hai bản triển khai không được gộp, kiểm tra cả hai trường `code` và `module`. Kiểm tra ngày `verified` riêng với thời điểm chỉnh sửa bản ghi.
+- Với tập dữ liệu lớn, phiên bản hiện tại đọc tập hồ sơ được phép xem để dựng mô hình trong bộ nhớ. Cần đánh giá chi phí truy vấn và phân trang trước khi mở rộng.
+
+## Bản độc lập
+
+Phần còn lại mô tả ứng dụng Python chạy riêng tại cổng 8765, với 11 đỉnh và 10 cạnh trong tệp JSON. Dữ liệu mẫu ở đây khác kịch bản ba máy chủ của plugin.
 
 Khi chuẩn bị bảo trì máy chủ **H01**, kỹ sư cần biết dịch vụ nào có liên quan, nhóm nào phụ trách và liên kết nào cần xác minh lại. Nguyên mẫu này trả lời các câu hỏi đó bằng cách phân loại ý định tiếng Việt rồi truy vết quan hệ giữa máy chủ, máy ảo, mô-đun và dịch vụ.
 
-Mỗi kết quả đi kèm đường liên kết và ngày xác nhận để người dùng có thể kiểm tra căn cứ. Ứng dụng chạy trên máy cá nhân bằng thư viện chuẩn của Python, không cần khóa API, GPU hoặc kết nối Internet sau khi tải mã nguồn.
+Mỗi kết quả đi kèm đường liên kết và ngày xác nhận để người dùng có thể kiểm tra căn cứ. Bản độc lập chạy trên máy cá nhân bằng thư viện chuẩn của Python, không cần khóa API, GPU hoặc kết nối Internet sau khi tải mã nguồn.
 
 > **Phạm vi thử nghiệm.** Tất cả hồ sơ, nhóm phụ trách, ngày xác nhận và quyền đọc đều giả lập. Bộ chọn vai trò chỉ mô phỏng phạm vi dữ liệu. Ứng dụng chưa xác thực người dùng và chưa kết nối NetBox hay hệ thống DCIM thực tế. Chỉ dùng với dữ liệu mẫu trên máy cá nhân.
 

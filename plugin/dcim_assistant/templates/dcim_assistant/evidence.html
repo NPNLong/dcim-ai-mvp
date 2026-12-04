@@ -1,0 +1,14 @@
+<div class="panel"><h2>Đầu mối và bằng chứng theo dịch vụ</h2>
+<p class="dim">Mỗi nhóm dùng chung mã dịch vụ và mô-đun. Một máy chỉ được tính một lần dù có nhiều bản triển khai.</p>
+<div class="scroll"><table>
+ <thead><tr><th>Dịch vụ</th><th>Đầu mối</th><th>Máy còn lại</th><th>Hồ sơ NetBox và ngày xác minh</th></tr></thead>
+ <tbody>{% for g in groups %}<tr>
+  <td><strong>{{ g.name }}</strong><br><span class="fine">{{ g.code }} · {{ g.module }}</span></td>
+  <td>{{ g.owners|join:", "|default:"Chưa ghi nhận" }}{% if g.conflict %}<br><span class="badge2 yellow">Hồ sơ chưa thống nhất</span>{% elif g.owners and g.missing %}<br><span class="badge2 yellow">Thiếu đầu mối ở một số bản ghi</span>{% endif %}</td>
+  <td>{% for h in g.remaining %}<a href="{{ h.url }}">{{ h.name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}<span class="badge2 red">Chưa thấy máy khác</span>{% endfor %}</td>
+  <td>{% for p in g.paths %}<div class="sp"><a href="{{ p.row.host.url }}">{{ p.row.host.name }}</a> → {% if p.row.vm %}<a href="{{ p.row.vm.url }}">{{ p.row.vm.name }}</a> → {% endif %}<a href="{{ p.row.endpoint.url }}">Hồ sơ #{{ p.row.endpoint.pk }}</a> · {{ p.row.verified|default:"Chưa rõ ngày" }}
+  {% if p.stale %}<span class="badge2 yellow">Cần xác minh</span>{% endif %}{% if not p.row.active %}<span class="badge2 yellow">Chưa ghi nhận Active</span>{% endif %}</div>{% endfor %}</td>
+ </tr>{% endfor %}</tbody>
+</table></div>
+<p class="fine">Ngày lấy từ trường thông tin bảo trì của dịch vụ. Cần đối chiếu khi thiếu ngày, ngày không hợp lệ hoặc đã quá {{ days }} ngày. Một hồ sơ dịch vụ thiếu mã hoặc mô-đun được xét riêng.</p>
+</div>

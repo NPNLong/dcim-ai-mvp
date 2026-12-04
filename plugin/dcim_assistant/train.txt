@@ -1,0 +1,80 @@
+impact|H01 phục vụ ứng dụng nào
+impact|Danh sách dịch vụ trên H02
+impact|Bảo trì H01 ảnh hưởng dịch vụ gì
+impact|Từ H02 tìm các hệ thống phụ thuộc
+impact|Ngừng H01 thì ứng dụng nào bị tác động
+impact|H02 có liên quan đến dịch vụ nào
+impact|Những dịch vụ nào dùng H01
+impact|Các ứng dụng đang sử dụng H02
+impact|Kể tên các dịch vụ phụ thuộc H01
+impact|Nếu tắt H02 cần rà soát ứng dụng nào
+impact|H01 hỗ trợ dịch vụ gì
+impact|Bảo dưỡng H02 có thể ảnh hưởng đến đâu
+impact|Truy vết dịch vụ từ H01
+impact|Những ứng dụng sẽ bị ảnh hưởng khi dừng H02
+impact|Hệ thống nào phụ thuộc vào H01
+impact|Ứng dụng nằm trên H02
+hosts|S01 chạy ở máy chủ nào
+hosts|Tìm máy vật lý của S02
+hosts|Hạ tầng nào chứa S03
+hosts|Máy chủ phục vụ S01 là gì
+hosts|Liệt kê host đang chạy S02
+hosts|Truy ngược từ S03 tới máy chủ
+hosts|S01 đặt trên những máy nào
+hosts|Xem vị trí triển khai S02
+hosts|Máy nào lưu trú S03
+hosts|S01 phụ thuộc vào host nào
+hosts|Tài nguyên vật lý cho S02
+hosts|Tìm nơi chạy dịch vụ S03
+hosts|S01 dùng máy chủ nào
+hosts|Các host liên quan tới S02
+hosts|S03 được cài đặt ở đâu
+hosts|Máy vật lý nào chạy S01
+owners|Ai phụ trách H01
+owners|Nhóm nào quản lý S01
+owners|Tìm đầu mối của S02
+owners|Bảo trì H02 cần liên hệ ai
+owners|Đơn vị chịu trách nhiệm cho S03
+owners|Ai quản trị dịch vụ S01
+owners|H01 cần báo cho nhóm nào
+owners|Liên lạc với ai khi dừng H02
+owners|Cho biết người phụ trách S02
+owners|H01 thuộc trách nhiệm của đơn vị nào
+owners|Tìm đội vận hành S03
+owners|Thông báo bảo trì H02 cho ai
+owners|Đầu mối liên hệ S01
+owners|Tra cứu nhóm phụ trách H01
+owners|S02 do ai quản lý
+owners|Bộ phận nào trực S03
+vms|Có bao nhiêu máy ảo trên H01
+vms|H02 chứa những VM nào
+vms|Danh sách máy ảo lưu trú ở H01
+vms|Tìm VM thuộc H02
+vms|Máy ảo nào chạy trên H01
+vms|H02 đang lưu trú các máy ảo gì
+vms|Đếm VM trên H01
+vms|Xem các VM của H02
+vms|Liệt kê máy ảo H01
+vms|Cho tôi biết máy ảo gắn với H02
+vms|H01 có VM nào
+vms|Tổng số máy ảo tại H02
+vms|Các máy khách ảo của H01
+vms|Kiểm kê VM H02
+vms|Thông tin máy ảo đang chạy tại H01
+vms|H02 đang chứa bao nhiêu VM
+other|Nhiệt độ H01 hiện tại
+other|Cho xem biểu đồ CPU H02
+other|Bao giờ S01 hết dung lượng
+other|Cấp thêm IP cho H01
+other|Lỗi S02 xảy ra lúc nào
+other|Tỷ lệ sử dụng RAM H02
+other|Chi phí vận hành S03
+other|Dự báo tải H01 tháng tới
+other|Giúp tôi khởi động lại H02
+other|Thời tiết hôm nay
+other|Đo băng thông S01
+other|Xem lịch sử truy cập H01
+other|Kiểm tra trạng thái sao lưu H02
+other|Thời gian đáp ứng của S02
+other|H01 tiêu thụ bao nhiêu điện
+other|Xin chào bạn

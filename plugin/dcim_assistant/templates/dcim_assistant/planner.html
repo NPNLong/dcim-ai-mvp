@@ -1,0 +1,58 @@
+{% extends 'base/layout.html' %}
+{% block title %}Trợ lý bảo trì DCIM{% endblock %}
+{% block content %}
+<style>
+.dca{--ink:#173044;--dim:#506879;--teal:#006d64;--line:#d4e0e7;max-width:1450px;margin:auto;color:var(--ink);font-size:15px;line-height:1.48}
+.dca *{box-sizing:border-box}.dca h1,.dca h2,.dca h3,.dca p{margin:0;color:inherit}.dca h1{font-size:28px;letter-spacing:-.55px;font-weight:700}.dca h2{font-size:19px;font-weight:650}.dca h3{font-size:16px;font-weight:650}.dca a{color:#006c77;font-weight:600;text-decoration:underline;text-underline-offset:3px}.dca .panel{background:white;border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin-bottom:15px;box-shadow:0 2px 4px #15334606}
+.dca .head{background:#10334a;color:white;border:0;padding:20px 24px}.dca .head p{color:#c1d9e4;margin-top:4px}.dca .eyebrow{font-size:12px;letter-spacing:1.4px;font-weight:750;color:#74e1ce;margin-bottom:4px}.dca .flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.dca .split{justify-content:space-between}.dca .badge2{font-weight:650;font-size:13px;border-radius:5px;padding:4px 9px;background:#e0f5ee;color:#005e50;display:inline-block}.dca .red{color:#9d2f29;background:#fee8e4}.dca .yellow{color:#89490a;background:#fff1d6}.dca .dim{color:var(--dim);font-size:14px}.dca .head .badge2{color:#c3f8ed;background:#215066}
+.dca form{margin:0;display:flex;align-items:end;gap:10px}.dca input,.dca select,.dca button{font:inherit;height:42px;border:1px solid #a9bcc9;border-radius:7px;background:white;color:var(--ink);padding:0 13px;width:100%}.dca label{font-size:13px;font-weight:650;display:block;flex:1;min-width:0}.dca label input,.dca label select{margin-top:5px;font-size:15px;font-weight:400}.dca button{cursor:pointer;font-weight:650;color:white;background:var(--teal);border:1px solid var(--teal);width:auto;white-space:nowrap}.dca button:hover{background:#095048}.dca button.alt{color:#174e67;background:#edf6fa;border-color:#afcbd8}.dca .forms{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}.dca .forms form+form{border-left:1px solid var(--line);padding-left:22px}.dca .examples{margin-top:12px;font-size:13px}.dca .examples a{text-decoration:none;border-bottom:1px dotted #7198a1}
+.dca .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.dca .metric{border-top:4px solid #38719c;padding:13px 16px}.dca .metric strong{display:block;font-size:31px;line-height:1.14;margin-bottom:4px}.dca .metric:nth-child(2){border-top-color:#cf5b42}.dca .metric:nth-child(3){border-top-color:#008775}.dca .metric:nth-child(4){border-top-color:#cf8a27}
+.dca .grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(285px,1fr);gap:15px;align-items:start}.dca .scroll{overflow-x:auto}.dca .diagram{width:100%;min-width:660px;height:auto;display:block}.dca .diagram text{font-family:inherit;fill:#163447;font-weight:650}.dca .diagram .smalltxt{font-size:18px;font-weight:500;fill:#415d70}.dca .diagram .coltxt{font-size:18px;letter-spacing:1px;fill:#536d7d;font-weight:700}.dca .diagram rect{fill:#edf4fb;stroke:#6b99ba;stroke-width:1.8}.dca .diagram .stop rect{fill:#fff2e9;stroke:#c47543}.dca .diagram .lost rect{fill:#fff0eb;stroke:#cd624d}.dca .diagram .live rect{fill:#e5f6ef;stroke:#40957f}.dca .diagram .idle rect{fill:#eff2f4;stroke:#7e8e99}.dca .diagram a:hover rect,.dca .diagram a:focus rect{stroke:#153349;stroke-width:4}.dca .diagram a{text-decoration:none}.dca .wire{fill:none;stroke:#8396a3;stroke-width:3.5}.dca .wire.stop{stroke:#c47543;stroke-dasharray:8 5}.dca .wire.live{stroke:#25876f}.dca .legend{display:inline-block;width:21px;border-top:3px solid #25876f;margin-right:5px;vertical-align:middle}.dca .legend.cut{border-top:3px dashed #c47543}.dca .note{font-size:14px;background:#f2f6f9;padding:12px;border-radius:6px;margin-top:12px}.dca .decision{border-left:5px solid #0c897b}.dca .decision h2{margin:6px 0 10px}.dca .decision p{margin:9px 0}.dca .decision ol{padding-left:21px;margin:10px 0}.dca .decision li{margin:6px 0}.dca .compare{margin:14px 0}.dca .compare div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.dca .compare strong{font-size:18px}.dca .warn{color:#8b3c16}.dca table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}.dca td,.dca th{padding:10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.dca th{background:#f0f5f8;white-space:nowrap}.dca .fine{font-size:13px;color:var(--dim)}.dca .sp{margin:10px 0}.dca .scope{padding:11px 16px}.dca .empty{padding:14px;background:#fff3dd;color:#81470a;border-radius:8px}.dca summary{cursor:pointer;color:#006b6c;font-weight:650}.dca .mdi{margin-right:4px}.dca .grid>*,.dca .forms>*{min-width:0}
+@media(max-width:1230px){.dca .forms{grid-template-columns:1fr}.dca .forms form+form{padding-left:0;border:0}.dca .grid{grid-template-columns:1fr}.dca .diagram{max-width:980px;margin:auto}}
+@media(max-width:650px){.dca .metrics{grid-template-columns:1fr 1fr}.dca form{display:grid}.dca .panel{padding:14px}.dca .head h1{font-size:23px}.dca button{width:100%}}
+</style>
+<div class="dca" hx-boost="false" lang="vi">
+ <div class="panel head flex split">
+  <div><div class="eyebrow">DCIM &nbsp; / &nbsp; HỖ TRỢ VẬN HÀNH</div><h1>Trợ lý lập kế hoạch bảo trì</h1><p>Truy vết dịch vụ trên NetBox và so sánh hai lịch dừng máy trước khi quyết định.</p></div>
+  <span class="badge2"><i class="mdi mdi-eye-outline"></i> Chỉ đọc · {{ today|date:"d/m/Y" }}</span>
+ </div>
+ <div class="panel">
+  <div class="forms">
+   <form method="get"><label>Hỏi bằng tiếng Việt<input name="q" maxlength="300" required value="{{ q }}" placeholder="Bảo trì máy nào sẽ ảnh hưởng đến dịch vụ nào?"></label><button type="submit"><i class="mdi mdi-magnify"></i> Tra cứu</button></form>
+   <form method="get">
+    <label>Máy cần bảo trì<select name="device" required>{% for h in hosts %}<option value="{{ h.pk }}" {% if h.pk == first.pk %}selected{% endif %}>{{ h.name|default:"Thiết bị" }} · #{{ h.pk }}</option>{% endfor %}</select></label>
+    <label>Dừng cùng lúc<select name="compare"><option value="">Chỉ một máy</option>{% for h in hosts %}<option value="{{ h.pk }}" {% if h.pk == second.pk %}selected{% endif %}>{{ h.name|default:"Thiết bị" }} · #{{ h.pk }}</option>{% endfor %}</select></label>
+    <button class="alt" type="submit">Mô phỏng</button>
+   </form>
+  </div>
+  {% if examples %}<div class="flex examples"><span>Tra cứu nhanh</span>{% for label,question in examples %}<a href="?q={{ question|urlencode }}">{{ label }}</a>{% endfor %}</div>{% endif %}
+ </div>
+ {% if error %}<p class="empty">{{ error }}</p>{% elif ready %}
+ <div class="panel scope flex split"><div>{% if first %}Máy đã chọn &nbsp; <a href="{{ first.url }}">{{ first.name }}</a>{% if second %} và <a href="{{ second.url }}">{{ second.name }}</a>{% endif %}{% else %}Dịch vụ <strong>{{ service }}</strong>{% endif %}</div>
+ {% if q %}<span class="dim">Naive Bayes nhận diện &nbsp; <b>{{ label }}</b></span>{% else %}<span class="dim">Mô phỏng từ hồ sơ thiết bị</span>{% endif %}</div>
+ {% if service %}{% include 'dcim_assistant/reverse.html' %}
+ {% elif vm_mode %}<div class="panel"><h2>Máy ảo gắn trực tiếp với máy chủ</h2><div class="scroll"><table><thead><tr><th>Máy chủ</th><th>Máy ảo</th><th>Trạng thái NetBox</th></tr></thead><tbody>{% for h,v,status in vm_rows %}<tr><td><a href="{{ h.url }}">{{ h.name }}</a></td><td><a href="{{ v.url }}">{{ v.name }}</a></td><td>{{ status }}</td></tr>{% empty %}<tr><td colspan="3">Chưa thấy quan hệ lưu trú trong phạm vi đọc.</td></tr>{% endfor %}</tbody></table></div></div>
+ {% elif not groups %}<p class="empty">Chưa tìm thấy dịch vụ có đường liên kết trong phạm vi đọc. Hãy kiểm tra quyền, máy chủ lưu trú của VM và hồ sơ dịch vụ trước khi kết luận.</p>
+ {% else %}
+ <div class="metrics">
+  <div class="panel metric"><strong>{{ count }}</strong>Nhóm dịch vụ liên quan</div>
+  <div class="panel metric"><strong>{{ lost }}</strong>Chưa thấy máy thay thế</div>
+  <div class="panel metric"><strong>{{ remaining }}</strong>Còn máy ngoài lịch dừng</div>
+  <div class="panel metric"><strong>{{ review }}</strong>Cần đối chiếu hồ sơ</div>
+ </div>
+ {% if intent == 'owners' %}{% include 'dcim_assistant/evidence.html' %}{% endif %}
+ <div class="grid">
+  <div class="panel">
+   <div class="flex split"><h2>Quan hệ triển khai</h2><span class="dim">Chọn một nút để mở hồ sơ</span></div>
+   <div class="flex fine sp"><span><i class="legend cut"></i>Trong lịch dừng</span><span><i class="legend"></i>Ngoài lịch, trạng thái Active</span></div>
+   {% include 'dcim_assistant/graph.html' %}
+   <p class="fine">Mỗi dòng là một đường triển khai. Các dòng cùng mã dịch vụ và mô-đun được nhóm ở bên phải. Thẻ dịch vụ mở hồ sơ đầu tiên, các hồ sơ còn lại nằm trong bảng bằng chứng.</p>
+  </div>
+  {% include 'dcim_assistant/decision.html' %}
+ </div>
+ {% if intent != 'owners' %}{% include 'dcim_assistant/evidence.html' %}{% endif %}
+ {% endif %}
+ <div class="panel fine"><strong>Giới hạn kết luận.</strong> Kết quả chỉ dùng hồ sơ NetBox bạn được phép xem. Trạng thái Active là thông tin khai báo. Trước khi bảo trì, cần xác minh sức khỏe, tải và khả năng chuyển dịch vụ. Mô phỏng không sửa hồ sơ hay đặt lịch dừng máy.</div>
+ {% endif %}
+</div>
+{% endblock %}

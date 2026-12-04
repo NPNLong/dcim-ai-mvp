@@ -1,0 +1,21 @@
+intent	question
+impact	Nếu đưa H01 ra khỏi lịch chạy tối nay thì cần báo cho những dịch vụ nào?
+impact	Tôi định bảo trì H02, ứng dụng nào bị ảnh hưởng?
+impact	H01 dang phuc vu dich vu gi?
+impact	Cho tôi danh sách dịch vụ cần kiểm tra trước khi dừng H03.
+owners	Liên hệ nhóm nào khi bảo trì H01?
+owners	Ai là đầu mối của S01?
+owners	Cho xin ten nhom phu trach S02.
+owners	Tôi cần trao đổi với ai về dịch vụ S03?
+hosts	S01 đang được triển khai trên những máy chủ nào?
+hosts	Tra ngược từ S02 về máy vật lý giúp tôi.
+hosts	S03 chay o may chu nao?
+hosts	Những máy chủ nào đang cung cấp S01?
+vms	Có các máy ảo nào đặt trên H01?
+vms	Liệt kê VM thuộc H02 giúp tôi.
+vms	H03 dang chua may ao nao?
+vms	Tôi muốn kiểm kê máy ảo của H01.
+other	Chi phí điện tháng này của H01 là bao nhiêu?
+other	Nhiệt độ hiện tại của H02 có cao không?
+other	Cho tôi biết doanh thu của S01 hôm qua.
+other	Dự báo tải CPU tuần sau cho H03.

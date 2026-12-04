@@ -47,9 +47,9 @@ Docker Desktop groups the services under **netbox**. This is a local demonstrati
 | `db` | PostgreSQL 16 | Internal |
 | `redis` | Job queue and cache | Internal |
 | `ollama` | Model API | [localhost:11434/api/tags](http://127.0.0.1:11434/api/tags) |
-| `init`, `model` | Prepare local settings and obtain missing model weights | One-time jobs. Exited (0) is normal. |
+| `init`, `model` | Prepare local settings, obtain missing model weights and load the model | One-time jobs. Exited (0) is normal. |
 
-The web page can open while the model downloads. Wait for `model` to exit successfully. To warm up the model, run `docker compose exec ollama ollama run qwen3:4b "Say ready"`. Check `docker compose exec ollama ollama ps` for CPU/GPU use after a question. The first request can take longer than later requests.
+The web page can open while Ollama downloads or loads the model. Wait for `model` to exit successfully before testing AI answers. After an idle period, you can warm up the model again with `docker compose exec ollama ollama run qwen3:4b "Say ready"`. Check `docker compose exec ollama ollama ps` for CPU/GPU use after a question. The first request can take longer than later requests.
 
 ## Read an answer
 

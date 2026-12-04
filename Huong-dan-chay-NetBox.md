@@ -27,7 +27,7 @@ Copy-Item compose.gpu.yaml compose.override.yaml
 Get-Content .local/demo-password.txt
 ```
 
-Nếu PowerShell chặn chạy script, dùng trực tiếp `docker compose up -d --build` rồi `docker compose ps -a`. Đợi dịch vụ `web` chuyển sang `healthy`. Mật khẩu được tạo trong lần chạy đầu.
+Nếu PowerShell chặn chạy script, dùng trực tiếp `docker compose up -d --build` rồi `docker compose ps -a`. Đợi dịch vụ `web` chuyển sang `healthy`. Trước khi thử AI, kiểm tra `docker compose ps -a` và chờ `model` báo `Exited (0)`. Tác vụ này tự tải mô hình nếu thiếu và nạp trước để giảm thời gian chờ câu hỏi đầu tiên. Mật khẩu được tạo trong lần chạy đầu.
 
 | Thành phần | Địa chỉ hoặc thông tin |
 | --- | --- |
@@ -77,6 +77,7 @@ Hệ thống chỉ tạo dữ liệu mẫu khi cơ sở dữ liệu còn trống
 - **Trùng cổng** — Dừng bản chạy WSL cũ hoặc Ollama trên máy. Có thể sao chép `.env.example` thành `.env` nếu chưa có, đổi `NETBOX_PORT` hoặc `OLLAMA_PORT`, rồi chạy `docker compose up -d`. Dùng cổng mới khi mở trình duyệt. Địa chỉ nội bộ vẫn là `http://ollama:11434/api/chat`.
 - **Web chưa mở** — Xem `docker compose logs init db web`. Lần đầu NetBox cần tạo bảng và chuẩn bị giao diện.
 - **Phản hồi chậm hoặc chuyển sang xử lý theo quy tắc** — Xem `docker compose logs model ollama`. Nếu tải lỗi, chạy `docker compose up -d model`. Có thể nạp trước bằng `docker compose exec ollama ollama run qwen3:4b "Say ready"`. Kiểm tra CPU/GPU bằng `docker compose exec ollama ollama ps` ngay sau khi hỏi. Nếu cần, tăng `DCIM_LLM_TIMEOUT` trong `.env` rồi chạy lại `docker compose up -d`.
+- **Máy đã có bản sao Ollama ngoại tuyến** — Nếu `compose.override.yaml` dùng `netbox-ollama-local:0.40.21` và có tệp `.local/ollama-image.tar`, chạy `docker image load -i .local/ollama-image.tar` khi Docker mất image. Để chuyển về image chính thức, lưu lại tệp ghi đè rồi dùng bản `compose.gpu.yaml` cho GPU hoặc bỏ tệp ghi đè để chạy CPU. Bản clone mới từ GitHub dùng image chính thức ngay từ đầu.
 - **GPU không khả dụng** — Đổi tên tệp ghi đè GPU `compose.override.yaml` để quay về CPU rồi chạy `docker compose up -d`.
 - **Thiếu mã nguồn NetBox** — Chạy lại lệnh cập nhật submodule ở mục 1 rồi khởi động lại bằng script.
 - **Muốn dùng API bên ngoài** — Xem [cấu hình nhà cung cấp](README.md#configuration-and-troubleshooting). Chỉ dùng dữ liệu được phép chia sẻ vì câu hỏi, thông tin thiết bị và nhóm phụ trách có thể được gửi ra ngoài.

@@ -84,6 +84,7 @@ services:
       - |
         case "$$ENDPOINT" in http://ollama:11434/*) ;; *) exit 0 ;; esac
         ollama show "$$MODEL" >/dev/null 2>&1 || ollama pull "$$MODEL"
+        ollama run "$$MODEL" </dev/null >/dev/null
 
   web:
     <<: *app

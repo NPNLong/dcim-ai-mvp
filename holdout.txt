@@ -1,0 +1,50 @@
+impact|Khi bảo trì H01, dịch vụ nào có thể bị ảnh hưởng?
+impact|H02 đang gánh những ứng dụng gì
+impact|Dừng H01 có liên đới hệ thống nào
+impact|dich vu nao phu thuoc h02
+impact|Hãy tìm ứng dụng dùng chung H01
+impact|Nếu di chuyển H02 thì cần rà soát dịch vụ nào
+impact|Cho tôi phạm vi tác động của H01
+impact|Bên nào sử dụng tài nguyên H02
+impact|Xác định các dịch vụ phía sau H01
+impact|Trên H02 có triển khai ứng dụng gì
+hosts|Muốn tìm máy vật lý đỡ cho S01
+hosts|Dịch vụ S02 nằm ở đâu
+hosts|S03 sử dụng host nào vậy
+hosts|Truy ngược hạ tầng vật lý của S01
+hosts|may nao dang luu tru s02
+hosts|S03 được triển khai trên máy nào
+hosts|Hãy kể tên máy chủ liên quan S01
+hosts|Tìm nút chạy ứng dụng S02
+hosts|S03 đang dựa vào hạ tầng nào
+hosts|Có thể lần về máy chủ từ S01 không
+owners|Nếu đưa H01 vào lịch bảo trì thì cần thông báo cho ai
+owners|Hỏi đầu mối vận hành của S03
+owners|Ai sẽ xác nhận thay đổi liên quan S01
+owners|doi nao phu trach s02
+owners|Cần gửi lịch dừng H02 tới bộ phận nào
+owners|S01 có nhóm quản trị nào
+owners|Tôi muốn biết người liên lạc khi bảo dưỡng H01
+owners|Phần việc S02 do đơn vị nào đảm nhiệm
+owners|Ai đứng tên quản lý S03
+owners|Bảo trì H01 cần trao đổi với những nhóm nào
+vms|Tìm các máy ảo sẽ phải di chuyển khỏi H01
+vms|Có VM nào nằm tại H02 không
+vms|Máy chủ H01 chạy tổng cộng mấy máy ảo
+vms|liet ke vm dang o h02
+vms|Đếm giúp tôi số khách ảo của H01
+vms|Danh mục VM mà H02 đang lưu trú
+vms|Từ H01 tra được máy ảo nào
+vms|Những máy khách trên H02 là gì
+vms|In tên các VM gắn với H01
+vms|Máy ảo nào sử dụng máy vật lý H02
+other|Độ trễ mạng của S01 bao nhiêu
+other|Máy H02 đang nóng bao nhiêu độ
+other|Bộ nhớ H01 còn trống không
+other|Tôi muốn tăng dung lượng S02
+other|Xem bản sao lưu mới nhất của H01
+other|Hãy lên lịch bảo trì H02
+other|Báo cáo chi phí cho S03 theo quý
+other|xem cpu h01 hom qua
+other|S02 có bị mất kết nối không
+other|Đặt vé đi du lịch

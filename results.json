@@ -1,0 +1,585 @@
+{
+  "train": 80,
+  "test": 50,
+  "vocab": 414,
+  "threshold": 0.53,
+  "nearest": {
+    "accuracy": 0.72,
+    "macro_f1": 0.70995670995671,
+    "classes": {
+      "impact": {
+        "gold": 10,
+        "predicted": 12,
+        "correct": 9,
+        "f1": 0.8181818181818182
+      },
+      "owners": {
+        "gold": 10,
+        "predicted": 11,
+        "correct": 9,
+        "f1": 0.8571428571428571
+      },
+      "hosts": {
+        "gold": 10,
+        "predicted": 12,
+        "correct": 7,
+        "f1": 0.6363636363636364
+      },
+      "vms": {
+        "gold": 10,
+        "predicted": 11,
+        "correct": 7,
+        "f1": 0.6666666666666666
+      },
+      "other": {
+        "gold": 10,
+        "predicted": 4,
+        "correct": 4,
+        "f1": 0.5714285714285714
+      }
+    }
+  },
+  "nb": {
+    "accuracy": 0.8,
+    "macro_f1": 0.7930398246255024,
+    "classes": {
+      "impact": {
+        "gold": 10,
+        "predicted": 13,
+        "correct": 9,
+        "f1": 0.782608695652174
+      },
+      "owners": {
+        "gold": 10,
+        "predicted": 13,
+        "correct": 10,
+        "f1": 0.8695652173913043
+      },
+      "hosts": {
+        "gold": 10,
+        "predicted": 7,
+        "correct": 6,
+        "f1": 0.7058823529411765
+      },
+      "vms": {
+        "gold": 10,
+        "predicted": 11,
+        "correct": 9,
+        "f1": 0.8571428571428571
+      },
+      "other": {
+        "gold": 10,
+        "predicted": 6,
+        "correct": 6,
+        "f1": 0.75
+      }
+    }
+  },
+  "nb_only": 5,
+  "nearest_only": 1,
+  "end_correct": 40,
+  "answered": 34,
+  "unsupported_with_answer": 2,
+  "cases": [
+    {
+      "q": "Khi bảo trì H01, dịch vụ nào có thể bị ảnh hưởng?",
+      "gold": "impact",
+      "nearest": "impact",
+      "nb": "impact",
+      "score": 0.999967,
+      "status": "review",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "H02 đang gánh những ứng dụng gì",
+      "gold": "impact",
+      "nearest": "impact",
+      "nb": "impact",
+      "score": 0.995918,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Dừng H01 có liên đới hệ thống nào",
+      "gold": "impact",
+      "nearest": "impact",
+      "nb": "impact",
+      "score": 0.972956,
+      "status": "review",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "dich vu nao phu thuoc h02",
+      "gold": "impact",
+      "nearest": "impact",
+      "nb": "impact",
+      "score": 0.998537,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Hãy tìm ứng dụng dùng chung H01",
+      "gold": "impact",
+      "nearest": "impact",
+      "nb": "impact",
+      "score": 0.993015,
+      "status": "review",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Nếu di chuyển H02 thì cần rà soát dịch vụ nào",
+      "gold": "impact",
+      "nearest": "impact",
+      "nb": "impact",
+      "score": 0.999613,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Cho tôi phạm vi tác động của H01",
+      "gold": "impact",
+      "nearest": "vms",
+      "nb": "owners",
+      "score": 0.325896,
+      "status": "clarify",
+      "answered": false,
+      "end_ok": false
+    },
+    {
+      "q": "Bên nào sử dụng tài nguyên H02",
+      "gold": "impact",
+      "nearest": "impact",
+      "nb": "impact",
+      "score": 0.367391,
+      "status": "clarify",
+      "answered": false,
+      "end_ok": false
+    },
+    {
+      "q": "Xác định các dịch vụ phía sau H01",
+      "gold": "impact",
+      "nearest": "impact",
+      "nb": "impact",
+      "score": 0.988088,
+      "status": "review",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Trên H02 có triển khai ứng dụng gì",
+      "gold": "impact",
+      "nearest": "impact",
+      "nb": "impact",
+      "score": 0.985054,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Muốn tìm máy vật lý đỡ cho S01",
+      "gold": "hosts",
+      "nearest": "hosts",
+      "nb": "hosts",
+      "score": 0.992824,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Dịch vụ S02 nằm ở đâu",
+      "gold": "hosts",
+      "nearest": "impact",
+      "nb": "impact",
+      "score": 0.88488,
+      "status": "clarify",
+      "answered": false,
+      "end_ok": false
+    },
+    {
+      "q": "S03 sử dụng host nào vậy",
+      "gold": "hosts",
+      "nearest": "impact",
+      "nb": "impact",
+      "score": 0.486629,
+      "status": "clarify",
+      "answered": false,
+      "end_ok": false
+    },
+    {
+      "q": "Truy ngược hạ tầng vật lý của S01",
+      "gold": "hosts",
+      "nearest": "hosts",
+      "nb": "hosts",
+      "score": 0.998878,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "may nao dang luu tru s02",
+      "gold": "hosts",
+      "nearest": "hosts",
+      "nb": "vms",
+      "score": 0.719124,
+      "status": "clarify",
+      "answered": false,
+      "end_ok": false
+    },
+    {
+      "q": "S03 được triển khai trên máy nào",
+      "gold": "hosts",
+      "nearest": "hosts",
+      "nb": "hosts",
+      "score": 0.974162,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Hãy kể tên máy chủ liên quan S01",
+      "gold": "hosts",
+      "nearest": "hosts",
+      "nb": "hosts",
+      "score": 0.978253,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Tìm nút chạy ứng dụng S02",
+      "gold": "hosts",
+      "nearest": "impact",
+      "nb": "impact",
+      "score": 0.93087,
+      "status": "clarify",
+      "answered": false,
+      "end_ok": false
+    },
+    {
+      "q": "S03 đang dựa vào hạ tầng nào",
+      "gold": "hosts",
+      "nearest": "hosts",
+      "nb": "hosts",
+      "score": 0.927675,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Có thể lần về máy chủ từ S01 không",
+      "gold": "hosts",
+      "nearest": "hosts",
+      "nb": "hosts",
+      "score": 0.893577,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Nếu đưa H01 vào lịch bảo trì thì cần thông báo cho ai",
+      "gold": "owners",
+      "nearest": "owners",
+      "nb": "owners",
+      "score": 0.99843,
+      "status": "review",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Hỏi đầu mối vận hành của S03",
+      "gold": "owners",
+      "nearest": "owners",
+      "nb": "owners",
+      "score": 0.961147,
+      "status": "review",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Ai sẽ xác nhận thay đổi liên quan S01",
+      "gold": "owners",
+      "nearest": "hosts",
+      "nb": "owners",
+      "score": 0.919303,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "doi nao phu trach s02",
+      "gold": "owners",
+      "nearest": "owners",
+      "nb": "owners",
+      "score": 0.944972,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Cần gửi lịch dừng H02 tới bộ phận nào",
+      "gold": "owners",
+      "nearest": "owners",
+      "nb": "owners",
+      "score": 0.74632,
+      "status": "review",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "S01 có nhóm quản trị nào",
+      "gold": "owners",
+      "nearest": "owners",
+      "nb": "owners",
+      "score": 0.868894,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Tôi muốn biết người liên lạc khi bảo dưỡng H01",
+      "gold": "owners",
+      "nearest": "owners",
+      "nb": "owners",
+      "score": 0.961197,
+      "status": "review",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Phần việc S02 do đơn vị nào đảm nhiệm",
+      "gold": "owners",
+      "nearest": "owners",
+      "nb": "owners",
+      "score": 0.990099,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Ai đứng tên quản lý S03",
+      "gold": "owners",
+      "nearest": "owners",
+      "nb": "owners",
+      "score": 0.919204,
+      "status": "review",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Bảo trì H01 cần trao đổi với những nhóm nào",
+      "gold": "owners",
+      "nearest": "owners",
+      "nb": "owners",
+      "score": 0.996648,
+      "status": "review",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Tìm các máy ảo sẽ phải di chuyển khỏi H01",
+      "gold": "vms",
+      "nearest": "vms",
+      "nb": "vms",
+      "score": 0.996642,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Có VM nào nằm tại H02 không",
+      "gold": "vms",
+      "nearest": "vms",
+      "nb": "vms",
+      "score": 0.97139,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Máy chủ H01 chạy tổng cộng mấy máy ảo",
+      "gold": "vms",
+      "nearest": "hosts",
+      "nb": "vms",
+      "score": 0.859572,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "liet ke vm dang o h02",
+      "gold": "vms",
+      "nearest": "vms",
+      "nb": "vms",
+      "score": 0.967756,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Đếm giúp tôi số khách ảo của H01",
+      "gold": "vms",
+      "nearest": "vms",
+      "nb": "vms",
+      "score": 0.980583,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Danh mục VM mà H02 đang lưu trú",
+      "gold": "vms",
+      "nearest": "vms",
+      "nb": "vms",
+      "score": 0.993929,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Từ H01 tra được máy ảo nào",
+      "gold": "vms",
+      "nearest": "vms",
+      "nb": "vms",
+      "score": 0.959329,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Những máy khách trên H02 là gì",
+      "gold": "vms",
+      "nearest": "hosts",
+      "nb": "vms",
+      "score": 0.527801,
+      "status": "clarify",
+      "answered": false,
+      "end_ok": false
+    },
+    {
+      "q": "In tên các VM gắn với H01",
+      "gold": "vms",
+      "nearest": "vms",
+      "nb": "vms",
+      "score": 0.974624,
+      "status": "ok",
+      "answered": true,
+      "end_ok": true
+    },
+    {
+      "q": "Máy ảo nào sử dụng máy vật lý H02",
+      "gold": "vms",
+      "nearest": "hosts",
+      "nb": "hosts",
+      "score": 0.867672,
+      "status": "clarify",
+      "answered": false,
+      "end_ok": false
+    },
+    {
+      "q": "Độ trễ mạng của S01 bao nhiêu",
+      "gold": "other",
+      "nearest": "vms",
+      "nb": "other",
+      "score": 0.549502,
+      "status": "unsupported",
+      "answered": false,
+      "end_ok": true
+    },
+    {
+      "q": "Máy H02 đang nóng bao nhiêu độ",
+      "gold": "other",
+      "nearest": "vms",
+      "nb": "vms",
+      "score": 0.913203,
+      "status": "ok",
+      "answered": true,
+      "end_ok": false
+    },
+    {
+      "q": "Bộ nhớ H01 còn trống không",
+      "gold": "other",
+      "nearest": "owners",
+      "nb": "owners",
+      "score": 0.336981,
+      "status": "clarify",
+      "answered": false,
+      "end_ok": true
+    },
+    {
+      "q": "Tôi muốn tăng dung lượng S02",
+      "gold": "other",
+      "nearest": "other",
+      "nb": "other",
+      "score": 0.637876,
+      "status": "unsupported",
+      "answered": false,
+      "end_ok": true
+    },
+    {
+      "q": "Xem bản sao lưu mới nhất của H01",
+      "gold": "other",
+      "nearest": "other",
+      "nb": "other",
+      "score": 0.755152,
+      "status": "unsupported",
+      "answered": false,
+      "end_ok": true
+    },
+    {
+      "q": "Hãy lên lịch bảo trì H02",
+      "gold": "other",
+      "nearest": "owners",
+      "nb": "owners",
+      "score": 0.730081,
+      "status": "review",
+      "answered": true,
+      "end_ok": false
+    },
+    {
+      "q": "Báo cáo chi phí cho S03 theo quý",
+      "gold": "other",
+      "nearest": "other",
+      "nb": "other",
+      "score": 0.750572,
+      "status": "unsupported",
+      "answered": false,
+      "end_ok": true
+    },
+    {
+      "q": "xem cpu h01 hom qua",
+      "gold": "other",
+      "nearest": "other",
+      "nb": "other",
+      "score": 0.687614,
+      "status": "unsupported",
+      "answered": false,
+      "end_ok": true
+    },
+    {
+      "q": "S02 có bị mất kết nối không",
+      "gold": "other",
+      "nearest": "vms",
+      "nb": "impact",
+      "score": 0.499274,
+      "status": "clarify",
+      "answered": false,
+      "end_ok": true
+    },
+    {
+      "q": "Đặt vé đi du lịch",
+      "gold": "other",
+      "nearest": "hosts",
+      "nb": "other",
+      "score": 0.423663,
+      "status": "clarify",
+      "answered": false,
+      "end_ok": true
+    }
+  ]
+}

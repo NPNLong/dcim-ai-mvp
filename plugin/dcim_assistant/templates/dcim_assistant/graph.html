@@ -1,22 +1,47 @@
-<div class="scroll">
-<svg class="diagram" viewBox="0 0 1080 {{ graph.height }}" role="group" aria-label="Đường triển khai từ máy chủ đến dịch vụ">
- <defs>
-  <symbol id="dca-host" viewBox="0 0 32 32"><rect x="2" y="4" width="28" height="10" rx="2"/><rect x="2" y="18" width="28" height="10" rx="2"/><path d="M7 9h2m4 0h12M7 23h2m4 0h12"/></symbol>
-  <symbol id="dca-vm" viewBox="0 0 32 32"><path d="M16 2 29 9v14l-13 7-13-7V9ZM3 9l13 7 13-7M16 16v14"/></symbol>
-  <symbol id="dca-service" viewBox="0 0 32 32"><path d="M3 3h10v10H3zM19 3h10v10H19zM3 19h10v10H3zM19 19h10v10H19z"/></symbol>
- </defs>
- <text x="12" y="32" class="coltxt">MÁY CHỦ</text><text x="367" y="32" class="coltxt">MÁY ẢO</text><text x="731" y="32" class="coltxt">DỊCH VỤ VÀ MÔ-ĐUN</text>
- {% for link in graph.links %}<path d="{{ link.d }}" class="wire {{ link.state }}"/>{% endfor %}
- {% for n in graph.nodes %}
- <a href="{{ n.url }}" class="{{ n.state }}" aria-label="Mở {{ n.name }}">
-  <title>{{ n.name }} · {{ n.info }}</title>
-  <g transform="translate({{ n.x }},{{ n.y }})">
-   <rect width="{% if n.kind == 'service' %}336{% else %}248{% endif %}" height="64" rx="9"/>
-   <use href="#dca-{{ n.kind }}" x="14" y="15" width="34" height="34" style="fill:none;stroke:#234c5d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/>
-   <text x="61" y="27" font-size="22">{% if n.kind == 'service' %}{{ n.name|truncatechars:23 }}{% else %}{{ n.name|truncatechars:13 }}{% endif %}</text>
-   <text x="61" y="50" class="smalltxt">{{ n.info|truncatechars:24 }}</text>
-  </g>
- </a>
- {% endfor %}
-</svg>
-</div>
+{% load l10n %}
+<section class="card">
+ <div class="card-header"><h2 class="card-title"><i class="mdi mdi-sitemap-outline me-2"></i>Dependency map</h2>
+ <span class="ms-auto small text-secondary">{{ count }} service group{{ count|pluralize }}</span></div>
+ <div class="dca-legend"><span><i></i>Planned stop</span><span><i></i>Active alternate</span><span><i></i>Inactive path</span></div>
+ <div class="dca-map" tabindex="0" aria-label="Scrollable dependency map">
+ {% localize off %}
+ <svg viewBox="0 0 756 {{ graph.height }}" role="group" aria-label="Open a device, virtual machine or service record">
+  <defs>
+   <symbol id="dca-host" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 7h1m4 0h7M6 18h1m4 0h7"/></symbol>
+   <symbol id="dca-vm" viewBox="0 0 24 24"><path d="M12 1 22 6.5v11L12 23 2 17.5v-11ZM2 6.5l10 6 10-6M12 12.5V23"/></symbol>
+   <symbol id="dca-service" viewBox="0 0 24 24"><path d="M2 2h8v8H2zM14 2h8v8h-8zM2 14h8v8H2zM14 14h8v8h-8z"/></symbol>
+  </defs>
+  <g class="dca-cols"><text x="14" y="21">Device</text><text x="250" y="21">Virtual machine</text><text x="484" y="21">Service</text></g>
+  {% for link in graph.links %}<path d="{{ link.d }}" class="wire {{ link.state }}"/>{% endfor %}
+  {% for n in graph.nodes %}
+  <a href="{{ n.url }}" class="{{ n.state }}" aria-label="Open {{ n.name }} · {{ n.info }}">
+   <title>{{ n.name }} · {{ n.info }}</title>
+   <g transform="translate({{ n.x }},{{ n.y }})">
+    <rect width="{{ n.width }}" height="48" rx="5"/>
+    <use href="#dca-{{ n.kind }}" x="11" y="13" width="21" height="21"/>
+    <text x="42" y="20">{% if n.kind == 'service' %}{{ n.name|truncatechars:25 }}{% else %}{{ n.name|truncatechars:10 }}{% endif %}</text>
+    <text x="42" y="38" class="detail">{{ n.info|truncatechars:31 }}</text>
+   </g>
+  </a>
+  {% endfor %}
+ </svg>
+ {% endlocalize %}
+ </div>
+ <div class="dca-paths">
+  {% for g in groups %}
+  <section>
+   <strong>{{ g.name }}</strong> <small class="text-secondary">{{ g.code }} · {{ g.module }}</small>
+   <div class="{% if g.lost %}dca-risk{% else %}text-secondary{% endif %}">{% if g.lost %}No alternate host{% else %}Alternate host recorded{% endif %}</div>
+   {% for p in g.paths %}
+   <div class="mt-2">
+    <i class="mdi mdi-server"></i> <a href="{{ p.row.host.url }}">{{ p.row.host.name }}</a>
+    {% if p.row.vm %} → <a href="{{ p.row.vm.url }}">{{ p.row.vm.name }}</a>{% endif %}
+    → <a href="{{ p.row.endpoint.url }}">Service #{{ p.row.endpoint.pk }}</a>
+    <div class="small text-secondary">{% if p.selected %}Planned stop{% elif p.row.active %}Active alternate{% else %}Inactive path{% endif %}</div>
+   </div>
+   {% endfor %}
+  </section>
+  {% endfor %}
+ </div>
+ <div class="card-footer small text-secondary">Open a record to verify its deployment. The full list appears under <a href="#dca-evidence">Service records</a>.</div>
+</section>

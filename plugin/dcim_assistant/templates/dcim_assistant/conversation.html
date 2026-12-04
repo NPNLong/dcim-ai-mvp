@@ -1,0 +1,69 @@
+<script>
+(() => {
+ const history = [];
+ function bind(root) {
+   const form = root.querySelector('.dca-ask');
+   if (!form) return;
+   const status = form.querySelector('[data-pending]');
+   const input = form.querySelector('textarea');
+   form.addEventListener('keydown', event => {
+     if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.isComposing) {
+       event.preventDefault();
+       if (!input.readOnly) form.requestSubmit();
+     }
+   });
+   root.addEventListener('submit', async event => {
+     const source = event.target;
+     if (source.method !== 'post') return;
+     event.preventDefault();
+     if (input.readOnly) return;
+     const data = new FormData(source);
+     if (event.submitter?.name) data.set(event.submitter.name, event.submitter.value);
+     input.readOnly = true;
+     const buttons = root.querySelectorAll('.dca-chat button');
+     buttons.forEach(b => b.disabled = true);
+     status.textContent = 'Checking visible NetBox records…';
+     status.classList.remove('d-none');
+     try {
+       const response = await fetch(source.action, {method:'POST', body:data, mode:'same-origin'});
+       if (response.redirected) { location.assign(source.action); return; }
+       if (!response.ok) throw Error('Request failed');
+       const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+       const next = doc.querySelector('main.dca');
+       if (!next || !next.dataset.viewer || next.dataset.viewer !== root.dataset.viewer) {
+         location.assign(source.action); return;
+       }
+       const question = root.querySelector('.dca-question');
+       const answer = root.querySelector('.dca-answer');
+       if (question && answer) {
+         history.push([question.textContent, answer.textContent]);
+         if (history.length > 6) history.shift();
+       }
+       const log = next.querySelector('.dca-history');
+       if (log && history.length && next.querySelector('input[name=context]')) {
+         log.hidden = false;
+         for (const [q,a] of history) {
+           const heading = document.createElement('strong');
+           const text = document.createElement('p');
+           heading.textContent = q;
+           text.textContent = a;
+           log.querySelector('div').append(heading,text);
+         }
+       } else { history.length = 0; }
+       root.replaceWith(next);
+       bind(next);
+       const target = next.querySelector('.alert, .dca-answer') || next;
+       target.tabIndex = -1;
+       target.focus({preventScroll:true});
+       if (target.getBoundingClientRect().top < 0 || target.getBoundingClientRect().bottom > innerHeight)
+         next.querySelector('.dca-chat').scrollIntoView({block:'start'});
+     } catch {
+       input.readOnly = false;
+       buttons.forEach(b => b.disabled = false);
+       status.textContent = 'Could not load the answer. Check your connection and try again.';
+     }
+   });
+ }
+ bind(document.querySelector('main.dca'));
+})();
+</script>

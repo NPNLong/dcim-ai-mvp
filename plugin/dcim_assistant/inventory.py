@@ -42,7 +42,7 @@ def inventory(user):
         code = text(meta,"code")
         module = text(meta,"module")
         if not code or not module:
-            code, module = f"NB-{service.pk}", "Riêng lẻ"
+            code, module = f"NB-{service.pk}", "Standalone"
         routes.append(Route(
             ref(host), ref(vm) if vm else None, ref(service), code, text(meta,"title",service.name),
             module, text(meta,"owner"), text(meta,"verified"),

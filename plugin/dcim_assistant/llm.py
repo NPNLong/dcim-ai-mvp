@@ -6,6 +6,10 @@ import re
 from urllib.parse import urlsplit
 
 DEFAULT_URL = "http://127.0.0.1:11434/api/chat"
+COMPOSE_URLS = {
+    "http://ollama:11434/api/chat",
+    "http://ollama:11434/v1/chat/completions",
+}
 
 
 def model_name():
@@ -13,8 +17,11 @@ def model_name():
 
 
 def local():
+    endpoint = os.getenv("DCIM_LLM_URL", DEFAULT_URL)
+    if endpoint in COMPOSE_URLS:
+        return True
     try:
-        return urlsplit(os.getenv("DCIM_LLM_URL", DEFAULT_URL)).hostname in ("127.0.0.1", "::1", "localhost")
+        return urlsplit(endpoint).hostname in ("127.0.0.1", "::1", "localhost")
     except ValueError:
         return False
 

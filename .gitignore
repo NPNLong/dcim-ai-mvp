@@ -4,3 +4,9 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+.local/
+.env
+.env.*
+!.env.example
+*.lnk
+compose.override.yaml

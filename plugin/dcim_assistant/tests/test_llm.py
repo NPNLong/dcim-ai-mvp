@@ -29,6 +29,44 @@ class TransportTests(SimpleTestCase):
         self.assertNotIn("Authorization", args[3])
 
     @patch("http.client.HTTPConnection")
+    def test_compose_ollama_routes(self, conn):
+        os.environ.update(DCIM_LLM_MODEL="qwen3:4b", DCIM_LLM_ALLOW_EXTERNAL="1",
+                          DCIM_LLM_API_KEY="test-only")
+        expected = {"intent": "impact", "combine": "yes"}
+        message = {"content": json.dumps(expected)}
+        response = conn.return_value.getresponse.return_value
+        response.status = 200
+        for route in ("/api/chat", "/v1/chat/completions"):
+            with self.subTest(route=route):
+                os.environ["DCIM_LLM_URL"] = "http://ollama:11434" + route
+                payload = {"message": message}
+                if route.startswith("/v1/"):
+                    payload = {"choices": [payload]}
+                response.read.return_value = json.dumps(payload)
+                self.assertTrue(llm.local())
+                self.assertEqual(llm.plan("Compare H01 and H02", None, []), expected)
+                self.assertEqual(conn.call_args.args, ("ollama", 11434))
+                method, path, body, headers = conn.return_value.request.call_args.args
+                self.assertEqual((method, path), ("POST", route))
+                self.assertNotIn("Authorization", headers)
+                if route.startswith("/v1/"):
+                    self.assertEqual(json.loads(body)["reasoning_effort"], "none")
+
+    @patch("http.client.HTTPSConnection")
+    @patch("http.client.HTTPConnection")
+    def test_only_exact_compose_endpoints_count_as_local(self, http, https):
+        for endpoint in ("http://ollama:11435/api/chat", "http://ollama/api/chat",
+                         "http://ollama.example:11434/api/chat", "http://other:11434/api/chat",
+                         "http://ollama:11434/api/chat?x=1", "http://ollama:11434/api/generate",
+                         "https://ollama:11434/v1/chat/completions"):
+            with self.subTest(endpoint=endpoint):
+                os.environ["DCIM_LLM_URL"] = endpoint
+                self.assertFalse(llm.local())
+                self.assertIsNone(llm.plan("Compare H01 and H02", None, []))
+        http.assert_not_called()
+        https.assert_not_called()
+
+    @patch("http.client.HTTPConnection")
     def test_invalid_or_unavailable_model(self, conn):
         response = conn.return_value.getresponse.return_value
         response.status = 200

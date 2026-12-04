@@ -2,7 +2,7 @@
 
 Open **Plugins → Maintenance assistant** or choose **Maintenance impact** on a device. Use the device selectors for a direct simulation, or ask a question in English or Vietnamese. Start with a visible device name or service code. Follow-ups can reuse the last selection.
 
-See the [demo walkthrough](../README.md) and [server configuration](../runtime/README.md).
+See the [Docker Compose setup and walkthrough](../README.md) or the [optional native Ubuntu/WSL setup](../runtime/README.md).
 
 ## How a question becomes an answer
 
@@ -36,7 +36,7 @@ The [seed command](dcim_assistant/management/commands/seed_dcim_assistant.py) cr
 
 ## Install in an existing isolated NetBox 4.4.10 lab
 
-The [automated setup](../runtime/README.md) already performs these steps. For manual installation, activate NetBox's Python environment, then install the plugin from the repository root.
+The [Compose setup](../README.md) already performs these steps. For manual installation, activate NetBox's Python environment, then install the plugin from the repository root.
 
 ```bash
 python -m pip install -e ./plugin
@@ -55,4 +55,4 @@ Only on an isolated test database, run `python manage.py seed_dcim_assistant` if
 
 ## Data handling
 
-The question form and suggested prompts use POST. Recent exchanges stay in the current page. The plugin has no persistent chat archive. Legacy GET links with a `q` parameter still work and can expose the question and selection context in browser history or web logs. A signature protects integrity. It does not encrypt the selection. Keep secrets and sensitive inventory out of the demo. A configured remote provider receives the question, selected names and prior scope, then a summary that can include identifiers and owners. Review the [runtime guide](../runtime/README.md) before enabling one.
+The question form and suggested prompts use POST. Recent exchanges stay in the current page. The plugin has no persistent chat archive. Legacy GET links with a `q` parameter still work and can expose the question and selection context in browser history or web logs. A signature protects integrity. It does not encrypt the selection. Keep secrets and sensitive inventory out of the demo. A configured remote provider receives the question, selected names and prior scope, then a summary that can include identifiers and owners. Review the [provider settings](../README.md#configuration-and-troubleshooting) before enabling one.

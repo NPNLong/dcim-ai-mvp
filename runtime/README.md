@@ -1,6 +1,6 @@
-# Run the NetBox and language model lab
+# Optional native Ubuntu / WSL2 lab
 
-The [quick start](../README.md) runs both services locally. The default model is Qwen3 4B served by Ollama. A device simulation reads the lab database directly and works even when the model is stopped.
+Use the [Docker Compose guide](../README.md) for the default installation. The following scripts run services directly on Linux and keep separate data. Stop any Compose stack using the same ports before starting the native lab.
 
 ## Host requirements
 
@@ -103,6 +103,8 @@ bash runtime/demo.sh manage shell < experiments/live_chat.py
 The Django suite uses a test database and controlled API responses. The conversation script uses the real local model through the Django view with the demo user's permissions. It prints question-level results, timing and answer text. Inspect generated wording separately. A successful routing check does not establish answer quality. The script also checks an unknown device and simulates an unavailable API.
 
 ### Optional browser check
+
+The check targets port 18080. It reads the password from `DCIM_LAB` when set, then prefers the Compose project’s `.local/demo-password.txt` if present, otherwise the default Linux lab. For the native lab, explicitly export `DCIM_LAB` if both installations exist.
 
 With the seeded web server running, use a recent Node.js LTS release and npm in the same Linux account. From the repository root, install Playwright in a temporary directory. The browser binary normally goes to Playwright's user cache.
 

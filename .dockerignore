@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!netbox-core/
+!netbox-core/requirements.txt
+!netbox-core/netbox/
+!netbox-core/netbox/**
+!plugin/
+!plugin/**
+**/.git
+**/__pycache__
+**/*.egg-info
+**/*.pyc
+netbox-core/netbox/media
+netbox-core/netbox/netbox/configuration.py
+.local
+.env*

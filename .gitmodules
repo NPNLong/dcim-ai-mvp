@@ -1,0 +1,4 @@
+[submodule "netbox-core"]
+	shallow = true
+	path = netbox-core
+	url = https://github.com/netbox-community/netbox.git

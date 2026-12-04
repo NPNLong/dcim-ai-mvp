@@ -7,7 +7,10 @@ const path = require('node:path');
 const os = require('node:os');
 
 async function check() {
-  const lab = process.env.DCIM_LAB || path.join(os.homedir(), '.local/share/dcim-assistant-lab');
+  const compose = path.resolve(__dirname, '..', '.local');
+  const lab = process.env.DCIM_LAB ||
+    (fs.existsSync(path.join(compose, 'demo-password.txt')) ? compose :
+      path.join(os.homedir(), '.local/share/dcim-assistant-lab'));
   const password = fs.readFileSync(path.join(lab, 'demo-password.txt'), 'utf8').trim();
   const browser = await chromium.launch({channel: process.env.DCIM_BROWSER || undefined});
   try {

@@ -28,7 +28,7 @@ Cùng tên hiển thị chưa đủ để gộp dịch vụ. Hai điểm triển
 
 1. `views.py` yêu cầu đăng nhập, nhận câu hỏi hoặc khóa thiết bị. HTTP GET là phương thức duy nhất của trang.
 2. `inventory.py` giới hạn từng tập Device, VirtualMachine, Service theo quyền xem của người dùng. Kết quả chỉ giữ đường có đủ đầu mút trong phạm vi đọc.
-3. `classifier.py` học từ 80 câu trong `train.txt` ngay khi nạp ứng dụng. Trọng số nằm trong bộ nhớ của tiến trình. Khi cập nhật tập huấn luyện cần khởi động lại ứng dụng. Bộ chọn thiết bị cho phép mô phỏng trực tiếp khi câu hỏi chưa rõ.
+3. `classifier.py` học từ 80 câu trong `train.txt` ngay khi nạp ứng dụng. Trọng số nằm trong bộ nhớ của tiến trình. Khi cập nhật tập huấn luyện cần khởi động lại ứng dụng. Bộ chọn thiết bị và câu lệnh ngắn “So sánh H01 và H02” thực hiện mô phỏng trực tiếp. Giao diện ghi rõ khi sử dụng quy tắc này thay cho dự đoán ý định.
 4. `planning.py` tính tập vị trí còn lại và so sánh dừng cùng lúc với hai đợt riêng. Chỉ các đường có Device và VM liên quan ở trạng thái Active mới được tính là vị trí còn lại. Với dịch vụ gắn thẳng vào Device, chỉ kiểm tra Device. Trạng thái Active chưa xác nhận khả năng tiếp nhận tải.
 5. `diagram.py` bố trí đường liên kết. Các mẫu HTML dựng SVG và liên kết tới trang chi tiết NetBox. Khi có nhiều hồ sơ cho cùng nhóm, nút dịch vụ mở hồ sơ đầu tiên và bảng bên dưới liệt kê từng hồ sơ.
 

@@ -134,3 +134,12 @@ class PlannerTests(TestCase):
     def test_service_and_vm_links_open_native_pages(self):
         for obj in (VirtualMachine.objects.get(name="VM01"),Service.objects.filter(name__startswith="S01").first()):
             self.assertEqual(self.client.get(obj.get_absolute_url()).status_code,200)
+
+    def test_explicit_short_comparison(self):
+        for q in ("So sánh H01 và H02", "so sanh h02 voi h01", "So sánh H01, H02"):
+            with self.subTest(q=q):
+                r=self.page(q=q)
+                self.assertContains(r,"So sánh trực tiếp hai máy chủ")
+                self.assertNotContains(r,"Naive Bayes nhận diện")
+                self.assertEqual((r.context["lost"],r.context["lost_split"]),(2,1))
+                self.assertEqual([g["code"] for g in r.context["saved"]],["S01"])

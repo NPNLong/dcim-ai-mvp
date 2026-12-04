@@ -29,7 +29,7 @@
  </div>
  {% if error %}<p class="empty">{{ error }}</p>{% elif ready %}
  <div class="panel scope flex split"><div>{% if first %}Máy đã chọn &nbsp; <a href="{{ first.url }}">{{ first.name }}</a>{% if second %} và <a href="{{ second.url }}">{{ second.name }}</a>{% endif %}{% else %}Dịch vụ <strong>{{ service }}</strong>{% endif %}</div>
- {% if q %}<span class="dim">Naive Bayes nhận diện &nbsp; <b>{{ label }}</b></span>{% else %}<span class="dim">Mô phỏng từ hồ sơ thiết bị</span>{% endif %}</div>
+ {% if q and score %}<span class="dim">Naive Bayes nhận diện &nbsp; <b>{{ label }}</b></span>{% elif q %}<span class="dim">So sánh trực tiếp hai máy chủ</span>{% else %}<span class="dim">Mô phỏng từ hồ sơ thiết bị</span>{% endif %}</div>
  {% if service %}{% include 'dcim_assistant/reverse.html' %}
  {% elif vm_mode %}<div class="panel"><h2>Máy ảo gắn trực tiếp với máy chủ</h2><div class="scroll"><table><thead><tr><th>Máy chủ</th><th>Máy ảo</th><th>Trạng thái NetBox</th></tr></thead><tbody>{% for h,v,status in vm_rows %}<tr><td><a href="{{ h.url }}">{{ h.name }}</a></td><td><a href="{{ v.url }}">{{ v.name }}</a></td><td>{{ status }}</td></tr>{% empty %}<tr><td colspan="3">Chưa thấy quan hệ lưu trú trong phạm vi đọc.</td></tr>{% endfor %}</tbody></table></div></div>
  {% elif not groups %}<p class="empty">Chưa tìm thấy dịch vụ có đường liên kết trong phạm vi đọc. Hãy kiểm tra quyền, máy chủ lưu trú của VM và hồ sơ dịch vụ trước khi kết luận.</p>

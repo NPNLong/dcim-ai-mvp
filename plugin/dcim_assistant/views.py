@@ -42,6 +42,10 @@ def resolve(question, hosts, routes):
         raise ValueError("Không xác định được đối tượng trong phạm vi đọc. Hãy dùng tên máy hoặc mã dịch vụ đang hiển thị trong NetBox.")
     if len(services)>1 or len(matched)>2 or (services and matched):
         raise ValueError("Hãy hỏi về một dịch vụ hoặc tối đa hai máy chủ trong mỗi lần tra cứu.")
+    ordered = sorted(matched,key=lambda k:s.find(" "+norm(hosts[k].name)+" "))
+    # Explicit comparison is a deterministic command. Do not label it as ML.
+    if len(ordered)==2 and re.fullmatch(r"so sanh(?: hai)?(?: may chu| may)?(?: va| voi)?", norm(masked)):
+        return "impact", ordered, None, None
     intent,score=MODEL.predict(masked)
     if score<LIMIT:
         raise ValueError("Câu hỏi chưa đủ rõ. Hãy nêu tên máy và hỏi về dịch vụ liên quan, máy ảo hoặc nhóm phụ trách.")
@@ -49,7 +53,7 @@ def resolve(question, hosts, routes):
         raise ValueError("Câu hỏi nằm ngoài phạm vi tra cứu của trợ lý.")
     if (services and intent not in {"hosts","owners"}) or (matched and intent=="hosts"):
         raise ValueError("Ý định nhận diện chưa phù hợp với loại hồ sơ. Hãy chọn máy chủ trong biểu mẫu hoặc hỏi rõ hơn.")
-    return intent, sorted(matched,key=lambda k:s.find(" "+norm(hosts[k].name)+" ")), next(iter(services),None), round(score,3)
+    return intent, ordered, next(iter(services),None), round(score,3)
 
 
 @never_cache

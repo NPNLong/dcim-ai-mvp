@@ -1,6 +1,6 @@
-# Nguyên mẫu độc lập dùng Naive Bayes
+# DCIM AI Assistant — Nguyên mẫu Naive Bayes ban đầu
 
-Ứng dụng Python này chạy riêng tại cổng 8765, với 11 đỉnh và 10 cạnh trong tệp JSON. Dữ liệu mẫu ở đây khác kịch bản ba máy chủ của [tiện ích NetBox dùng LLM](README.md).
+Ứng dụng Python này chạy riêng tại cổng 8765, với 11 đỉnh và 10 cạnh trong tệp JSON. Dữ liệu mẫu ở đây khác kịch bản ba máy chủ của [nguyên mẫu DCIM AI Assistant dùng LLM trên NetBox](README.md).
 
 Khi chuẩn bị bảo trì máy chủ **H01**, kỹ sư cần biết dịch vụ nào có liên quan, nhóm nào phụ trách và liên kết nào cần xác minh lại. Nguyên mẫu này trả lời các câu hỏi đó bằng cách phân loại ý định tiếng Việt rồi truy vết quan hệ giữa máy chủ, máy ảo, mô-đun và dịch vụ.
 

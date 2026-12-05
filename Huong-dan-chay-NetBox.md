@@ -1,4 +1,6 @@
-# Chạy NetBox và trợ lý AI bằng Docker Compose
+# Chạy thử DCIM AI Assistant bằng Docker Compose
+
+DCIM AI Assistant là nguyên mẫu trợ lý AI hỗ trợ tra cứu quan hệ hạ tầng - dịch vụ và đánh giá phạm vi ảnh hưởng bảo trì. NetBox được sử dụng làm môi trường thử nghiệm trước khi tích hợp vào DCIM. Hướng dẫn này chỉ áp dụng cho bản mẫu cục bộ với dữ liệu giả lập.
 
 Mở PowerShell tại thư mục dự án có `compose.yaml`. Docker Desktop cần chạy ở chế độ Linux containers. Máy chỉ cần Git và Docker Desktop để chạy bản mẫu. Lần đầu cần Internet và vài GB dung lượng để tải mã nguồn, các image và mô hình Qwen3 4B. Cấu hình mặc định dùng CPU, không cần khóa API.
 

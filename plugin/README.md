@@ -1,8 +1,10 @@
-# Maintenance assistant plugin
+# DCIM AI Assistant — Plugin design
+
+This plugin implements the current proof of concept on NetBox Community 4.4.10. Its target is a future DCIM integration; the inventory contract below describes the lab implementation, not the complete DCIM production data model.
 
 Open **Plugins → Maintenance assistant** or choose **Maintenance impact** on a device. Use the device selectors for a direct simulation, or ask a question in English or Vietnamese. Start with a visible device name or service code. Follow-ups can reuse the last selection.
 
-See the [Docker Compose setup and walkthrough](../README.md) or the [optional native Ubuntu/WSL setup](../runtime/README.md).
+See the [project overview and Docker Compose setup](../README.md) or the [optional native Ubuntu/WSL setup](../runtime/README.md).
 
 ## How a question becomes an answer
 

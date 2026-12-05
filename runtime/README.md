@@ -1,4 +1,6 @@
-# Optional native Ubuntu / WSL2 lab
+# DCIM AI Assistant — Optional native Ubuntu / WSL2 lab
+
+This is an alternative development environment for the NetBox-based proof of concept, not a production DCIM installation.
 
 Use the [Docker Compose guide](../README.md) for the default installation. The following scripts run services directly on Linux and keep separate data. Stop any Compose stack using the same ports before starting the native lab.
 
